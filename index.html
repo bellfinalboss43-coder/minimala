@@ -1,0 +1,376 @@
+import React, { useState } from "react";
+
+const CONTACT = {
+  phone: "0631076067",
+  phoneDisplay: "063-107-6067",
+  lineId: "0631076067",
+};
+
+const product = {
+  id: 1,
+  name: "ใบกระท่อม",
+  price: 200,
+  unit: "กิโลกรัม",
+  desc: "ใบกระท่อมสดจากปัตตานี คัดใบสวย สด ใหม่ทุกวัน ไม่ใช้สารเคมี",
+  icon: "🌿",
+  bg: "linear-gradient(135deg,#1b4332,#2d6a4f)",
+  inStock: true,
+};
+
+// โลโก้ โล่ + ใบไม้
+const ShieldLogo = ({ size = 44 }) => (
+  <svg width={size} height={size} viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    {/* โล่ */}
+    <path d="M40 8 L68 20 L68 44 C68 58 55 70 40 75 C25 70 12 58 12 44 L12 20 Z"
+      fill="url(#shieldGrad)" filter="url(#shadow)"/>
+    <path d="M40 14 L63 24 L63 44 C63 55 52 65 40 70 C28 65 17 55 17 44 L17 24 Z"
+      fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5"/>
+    {/* ใบไม้กลาง */}
+    <path d="M40 62 C32 50 28 38 32 26 C34 20 40 17 40 17 C40 17 46 20 48 26 C52 38 48 50 40 62Z"
+      fill="#52b788"/>
+    <path d="M40 62 C40 45 40 30 40 17" stroke="rgba(255,255,255,0.5)" strokeWidth="1.2" fill="none"/>
+    <path d="M40 42 C35 38 32 32 34 26" stroke="rgba(255,255,255,0.4)" strokeWidth="1" fill="none"/>
+    <path d="M40 42 C45 38 48 32 46 26" stroke="rgba(255,255,255,0.4)" strokeWidth="1" fill="none"/>
+    <path d="M40 52 C36 48 33 43 35 38" stroke="rgba(255,255,255,0.4)" strokeWidth="1" fill="none"/>
+    <path d="M40 52 C44 48 47 43 45 38" stroke="rgba(255,255,255,0.4)" strokeWidth="1" fill="none"/>
+    <defs>
+      <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#1b4332"/>
+        <stop offset="100%" stopColor="#40916c"/>
+      </linearGradient>
+      <filter id="shadow">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" floodOpacity="0.3"/>
+      </filter>
+    </defs>
+  </svg>
+);
+
+const Leaf = ({ style }) => (
+  <svg viewBox="0 0 60 80" style={style} xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 75 C10 55 5 35 15 15 C20 5 30 2 30 2 C30 2 40 5 45 15 C55 35 50 55 30 75Z" fill="currentColor"/>
+    <path d="M30 75 C30 50 30 25 30 2" stroke="rgba(0,0,0,0.2)" strokeWidth="1.5" fill="none"/>
+    <path d="M30 40 C20 35 15 28 18 20" stroke="rgba(0,0,0,0.15)" strokeWidth="1" fill="none"/>
+    <path d="M30 40 C40 35 45 28 42 20" stroke="rgba(0,0,0,0.15)" strokeWidth="1" fill="none"/>
+    <path d="M30 55 C22 50 18 43 20 36" stroke="rgba(0,0,0,0.15)" strokeWidth="1" fill="none"/>
+    <path d="M30 55 C38 50 42 43 40 36" stroke="rgba(0,0,0,0.15)" strokeWidth="1" fill="none"/>
+  </svg>
+);
+
+const ManSVG = () => (
+  <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" style={{width:"100%",maxWidth:200,filter:"drop-shadow(0 12px 32px rgba(0,0,0,0.25))"}}>
+    <ellipse cx="100" cy="272" rx="50" ry="7" fill="rgba(0,0,0,0.18)"/>
+    <rect x="65" y="105" width="70" height="90" rx="18" fill="#1b4332"/>
+    <polygon points="100,110 87,132 100,124 113,132" fill="#081c15"/>
+    <path d="M65 118 Q34 108 28 80" stroke="#c68642" strokeWidth="13" fill="none" strokeLinecap="round"/>
+    <path d="M135 118 Q158 132 153 158" stroke="#c68642" strokeWidth="13" fill="none" strokeLinecap="round"/>
+    <rect x="72" y="192" width="22" height="68" rx="10" fill="#081c15"/>
+    <rect x="106" y="192" width="22" height="68" rx="10" fill="#081c15"/>
+    <ellipse cx="83" cy="260" rx="15" ry="7" fill="#040d09"/>
+    <ellipse cx="117" cy="260" rx="15" ry="7" fill="#040d09"/>
+    <rect x="88" y="83" width="24" height="25" rx="8" fill="#c68642"/>
+    <ellipse cx="100" cy="68" rx="30" ry="32" fill="#c68642"/>
+    <path d="M71 57 Q74 28 100 26 Q126 28 129 57 Q120 40 100 38 Q80 40 71 57Z" fill="#1a1008"/>
+    <ellipse cx="90" cy="65" rx="5" ry="6" fill="white"/>
+    <ellipse cx="110" cy="65" rx="5" ry="6" fill="white"/>
+    <circle cx="91" cy="66" r="3.2" fill="#1a1008"/>
+    <circle cx="111" cy="66" r="3.2" fill="#1a1008"/>
+    <circle cx="92" cy="64.5" r="1" fill="white"/>
+    <circle cx="112" cy="64.5" r="1" fill="white"/>
+    <path d="M90 79 Q100 87 110 79" stroke="#7a3b1e" strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+    <path d="M84 56 Q90 52 96 56" stroke="#1a1008" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <path d="M104 56 Q110 52 116 56" stroke="#1a1008" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <rect x="12" y="58" width="26" height="30" rx="5" fill="#e9c46a"/>
+    <rect x="10" y="56" width="30" height="7" rx="3" fill="#f4d58d"/>
+    <rect x="14" y="65" width="22" height="20" rx="3" fill="#52b788"/>
+    <path d="M19 53 Q21 45 19 38" stroke="rgba(255,255,255,0.7)" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <path d="M26 51 Q28 43 26 36" stroke="rgba(255,255,255,0.7)" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <path d="M33 53 Q35 45 33 38" stroke="rgba(255,255,255,0.7)" strokeWidth="2" fill="none" strokeLinecap="round"/>
+    <path d="M40 65 Q46 70 40 78" stroke="#e9c46a" strokeWidth="4" fill="none"/>
+  </svg>
+);
+
+const Toast = ({ toasts }) => (
+  <div style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",zIndex:9999,display:"flex",flexDirection:"column",gap:8,alignItems:"center",pointerEvents:"none"}}>
+    {toasts.map(t=>(
+      <div key={t.id} style={{background:"#1b4332",color:"white",padding:"12px 20px",borderRadius:40,fontSize:14,fontWeight:600,fontFamily:"Sarabun,sans-serif",boxShadow:"0 4px 20px rgba(0,0,0,0.2)",display:"flex",alignItems:"center",gap:8,whiteSpace:"nowrap"}}>
+        <span>{t.icon}</span>{t.msg}
+      </div>
+    ))}
+  </div>
+);
+
+export default function TomShop() {
+  const [qty, setQty] = useState(1);
+  const [showOrder, setShowOrder] = useState(false);
+  const [address, setAddress] = useState({name:"",phone:"",addr:""});
+  const [errors, setErrors] = useState({});
+  const [toasts, setToasts] = useState([]);
+
+  const showToast = (msg, icon="✅") => {
+    const id = Date.now();
+    setToasts(prev=>[...prev,{id,msg,icon}]);
+    setTimeout(()=>setToasts(prev=>prev.filter(t=>t.id!==id)), 2500);
+  };
+
+  const total = product.price * qty;
+
+  const validate = () => {
+    const e = {};
+    if (!address.name.trim()) e.name="กรุณาใส่ชื่อ";
+    if (!address.phone.trim()) e.phone="กรุณาใส่เบอร์โทร";
+    if (!address.addr.trim()) e.addr="กรุณาใส่ที่อยู่";
+    setErrors(e);
+    return !Object.keys(e).length;
+  };
+
+  const lineMsg = encodeURIComponent(
+    `🌿 ออเดอร์ใหม่ — บ.ใบไม้ตราโล่\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `👤 ชื่อ: ${address.name}\n` +
+    `📞 เบอร์: ${address.phone}\n` +
+    `📍 ที่อยู่: ${address.addr}\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `🌿 ใบกระท่อม × ${qty} กิโลกรัม\n` +
+    `💰 ยอดรวม: ฿${total.toLocaleString()}\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `📌 ส่งในปัตตานีเท่านั้น`
+  );
+
+  return (
+    <div style={{fontFamily:"'Sarabun',sans-serif",background:"#f7f3ed",minHeight:"100vh"}}>
+      <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+      <style>{`
+        *{box-sizing:border-box;margin:0;padding:0;}
+        @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .nav{position:sticky;top:0;z-index:200;background:rgba(8,28,21,0.97);backdrop-filter:blur(14px);padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+        .hero{background:linear-gradient(145deg,#081c15 0%,#1b4332 45%,#2d6a4f 100%);padding:52px 20px 72px;position:relative;overflow:hidden;}
+        .order-modal{position:fixed;inset:0;z-index:500;display:flex;align-items:flex-end;justify-content:center;}
+        .modal-bg{position:absolute;inset:0;background:rgba(0,0,0,0.5);}
+        .modal-box{position:relative;background:white;width:min(480px,100vw);border-radius:24px 24px 0 0;padding:28px 24px 36px;max-height:90vh;overflow-y:auto;animation:slideUp .3s ease;}
+        .inp{width:100%;padding:12px 16px;border:1.5px solid #e5e7eb;border-radius:12px;font-family:'Sarabun',sans-serif;font-size:15px;outline:none;transition:border .2s,box-shadow .2s;background:#fafafa;}
+        .inp:focus{border-color:#2d6a4f;box-shadow:0 0 0 3px rgba(45,106,79,0.12);background:white;}
+        .inp.err{border-color:#ef4444;}
+        .errtxt{color:#ef4444;font-size:12px;margin-top:5px;}
+        .btn-line{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;background:#06C755;color:white;font-family:'Sarabun',sans-serif;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(6,199,85,0.35);transition:all .2s;border:none;cursor:pointer;}
+        .btn-line:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(6,199,85,0.45);}
+        .qty-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid #e5e7eb;background:white;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:#374151;transition:all .15s;}
+        .qty-btn:hover{background:#2d6a4f;border-color:#2d6a4f;color:white;}
+        .contact-btn{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;border:none;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:700;transition:all .2s;text-decoration:none;justify-content:center;}
+        .contact-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+        @media(max-width:600px){
+          .hero{padding:36px 16px 56px;}
+          .hero-inner{flex-direction:column!important;text-align:center;}
+          .hero-text{align-items:center!important;}
+          .contact-row{flex-direction:column!important;}
+        }
+      `}</style>
+
+      <Toast toasts={toasts}/>
+
+      {/* ── NAVBAR ── */}
+      <nav className="nav">
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <ShieldLogo size={40}/>
+          <div>
+            <div style={{color:"white",fontFamily:"Playfair Display,serif",fontWeight:700,fontSize:16,lineHeight:1.1}}>บ.ใบไม้ตราโล่</div>
+            <div style={{color:"#52b788",fontSize:10,letterSpacing:1.5,fontWeight:600}}>ใบกระท่อมปัตตานี</div>
+          </div>
+        </div>
+        <a href={`https://line.me/ti/p/~${CONTACT.lineId}`} target="_blank" rel="noopener noreferrer"
+          style={{background:"#06C755",border:"none",cursor:"pointer",padding:"9px 16px",borderRadius:40,color:"white",fontFamily:"Sarabun,sans-serif",fontWeight:700,fontSize:13,display:"flex",alignItems:"center",gap:6,textDecoration:"none",boxShadow:"0 2px 12px rgba(6,199,85,0.35)"}}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          แอด LINE
+        </a>
+      </nav>
+
+      {/* ── HERO ── */}
+      <div className="hero">
+        <Leaf style={{position:"absolute",top:-10,left:"3%",width:70,height:95,color:"#52b788",opacity:.18,transform:"rotate(-25deg)"}}/>
+        <Leaf style={{position:"absolute",top:20,right:"4%",width:55,height:75,color:"#95d5b2",opacity:.15,transform:"rotate(20deg)"}}/>
+        <Leaf style={{position:"absolute",bottom:10,left:"18%",width:44,height:60,color:"#74c69d",opacity:.12,transform:"rotate(12deg)"}}/>
+        <Leaf style={{position:"absolute",bottom:20,right:"15%",width:60,height:80,color:"#52b788",opacity:.14,transform:"rotate(-18deg)"}}/>
+
+        <div className="hero-inner" style={{maxWidth:960,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",gap:24,position:"relative",zIndex:1}}>
+          <div className="hero-text" style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:14}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(82,183,136,0.15)",border:"1px solid rgba(82,183,136,0.3)",borderRadius:40,padding:"6px 14px",width:"fit-content"}}>
+              <span style={{width:7,height:7,borderRadius:"50%",background:"#52b788",display:"inline-block"}}/>
+              <span style={{color:"#95d5b2",fontSize:12,fontWeight:600,letterSpacing:1.5}}>ของดีเมืองปัตตานี</span>
+            </div>
+            <div>
+              <h1 style={{fontFamily:"Playfair Display,serif",fontStyle:"italic",color:"white",fontSize:"clamp(32px,6vw,60px)",lineHeight:1.1}}>บ.ใบไม้ตราโล่</h1>
+              <h2 style={{fontFamily:"Playfair Display,serif",color:"#52b788",fontSize:"clamp(16px,3vw,26px)",fontWeight:400,marginTop:6}}>ใบกระท่อมคุณภาพปัตตานี</h2>
+            </div>
+            <p style={{color:"#95d5b2",fontSize:15,lineHeight:1.9,maxWidth:380}}>ใบกระท่อมสดคัดเกรด<br/>ส่งตรงถึงบ้านในปัตตานี 🛵</p>
+            <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+              {["🌿 สดทุกวัน","📍 ส่งในปัตตานี","✅ ของแท้ 100%"].map(t=>(
+                <span key={t} style={{background:"rgba(255,255,255,0.08)",color:"#d8f3dc",padding:"7px 14px",borderRadius:40,fontSize:13,border:"1px solid rgba(255,255,255,0.12)",fontWeight:500}}>{t}</span>
+              ))}
+            </div>
+          </div>
+          <div style={{flexShrink:0,width:"clamp(140px,28vw,200px)",position:"relative"}}>
+            <div style={{position:"absolute",inset:"-20%",borderRadius:"50%",background:"radial-gradient(circle,rgba(82,183,136,0.25),transparent 70%)"}}/>
+            <ManSVG/>
+          </div>
+        </div>
+      </div>
+
+      {/* WAVE */}
+      <div style={{background:"#1b4332",marginTop:-1}}>
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" style={{display:"block",width:"100%",height:48}}>
+          <path d="M0,24 C480,56 960,-8 1440,24 L1440,48 L0,48Z" fill="#f7f3ed"/>
+        </svg>
+      </div>
+
+      {/* ── PRODUCT ── */}
+      <div style={{maxWidth:560,margin:"0 auto",padding:"48px 16px 32px"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <p style={{color:"#6b7280",fontSize:12,fontWeight:600,letterSpacing:2,textTransform:"uppercase",marginBottom:8}}>สินค้าของเรา</p>
+          <h2 style={{fontFamily:"Playfair Display,serif",fontStyle:"italic",fontSize:32,color:"#1b4332"}}>ใบกระท่อม</h2>
+          <div style={{width:48,height:3,background:"linear-gradient(90deg,#2d6a4f,#52b788)",margin:"12px auto 0",borderRadius:2}}/>
+        </div>
+
+        <div style={{background:"white",borderRadius:28,overflow:"hidden",boxShadow:"0 4px 32px rgba(0,0,0,0.09)"}}>
+          {/* Product top */}
+          <div style={{background:"linear-gradient(135deg,#1b4332,#2d6a4f)",padding:"44px 24px",textAlign:"center",position:"relative"}}>
+            <span style={{fontSize:80,filter:"drop-shadow(0 6px 16px rgba(0,0,0,0.3))"}}>🌿</span>
+            <span style={{position:"absolute",top:16,left:16,background:"rgba(209,250,229,0.2)",color:"#d1fae5",border:"1px solid rgba(209,250,229,0.35)",fontSize:11,fontWeight:700,padding:"4px 12px",borderRadius:20,letterSpacing:.5}}>
+              <span style={{width:6,height:6,borderRadius:"50%",background:"#6ee7b7",display:"inline-block",marginRight:5}}/>มีสินค้า
+            </span>
+            <span style={{position:"absolute",top:16,right:16,background:"rgba(255,255,255,0.18)",color:"white",border:"1px solid rgba(255,255,255,0.25)",fontSize:10,fontWeight:700,padding:"4px 12px",borderRadius:20,letterSpacing:.5,textTransform:"uppercase"}}>สินค้าเด่น</span>
+          </div>
+
+          {/* Product detail */}
+          <div style={{padding:"24px 24px 28px"}}>
+            <h3 style={{fontFamily:"Playfair Display,serif",fontSize:26,color:"#1b4332",marginBottom:8}}>ใบกระท่อมสด</h3>
+            <p style={{color:"#6b7280",fontSize:14,lineHeight:1.8,marginBottom:24}}>{product.desc}</p>
+
+            {/* Price */}
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:24,background:"#f0fdf4",borderRadius:14,padding:"14px 18px"}}>
+              <div>
+                <p style={{color:"#6b7280",fontSize:12,marginBottom:2}}>ราคา</p>
+                <div style={{display:"flex",alignItems:"baseline",gap:4}}>
+                  <span style={{fontSize:32,fontWeight:900,color:"#2d6a4f"}}>฿{product.price}</span>
+                  <span style={{color:"#9ca3af",fontSize:14}}>/ กิโลกรัม</span>
+                </div>
+              </div>
+              {/* QTY */}
+              <div style={{display:"flex",alignItems:"center",gap:12}}>
+                <button className="qty-btn" onClick={()=>setQty(q=>Math.max(1,q-1))}>−</button>
+                <span style={{fontWeight:800,color:"#1b4332",fontSize:20,minWidth:28,textAlign:"center"}}>{qty}</span>
+                <button className="qty-btn" onClick={()=>setQty(q=>q+1)}>+</button>
+              </div>
+            </div>
+
+            {/* Total */}
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20,padding:"0 4px"}}>
+              <span style={{color:"#6b7280",fontSize:14}}>ยอดรวม {qty} กิโลกรัม</span>
+              <span style={{fontWeight:900,color:"#1b4332",fontSize:22}}>฿{total.toLocaleString()}</span>
+            </div>
+
+            {/* Order button */}
+            <button className="btn-line" onClick={()=>setShowOrder(true)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+              สั่งซื้อผ่าน LINE
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ── CONTACT ── */}
+      <div style={{maxWidth:560,margin:"0 auto",padding:"0 16px 64px"}}>
+        <div style={{background:"linear-gradient(135deg,#1b4332,#2d6a4f)",borderRadius:24,padding:"26px 24px",boxShadow:"0 8px 32px rgba(27,67,50,0.25)"}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
+            <ShieldLogo size={32}/>
+            <h3 style={{fontFamily:"Playfair Display,serif",color:"white",fontSize:18}}>ติดต่อ บ.ใบไม้ตราโล่</h3>
+          </div>
+          <p style={{color:"#95d5b2",fontSize:13,marginBottom:18,lineHeight:1.6}}>สอบถาม สั่งซื้อ หรือส่งสลิปได้เลยครับ</p>
+          <div className="contact-row" style={{display:"flex",gap:10}}>
+            <a href={`tel:${CONTACT.phone}`} className="contact-btn" style={{background:"white",color:"#1b4332",flex:1}}>
+              📞 {CONTACT.phoneDisplay}
+            </a>
+            <a href={`https://line.me/ti/p/~${CONTACT.lineId}`} target="_blank" rel="noopener noreferrer" className="contact-btn" style={{background:"#06C755",color:"white",flex:1}}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+              LINE ป๋าเบ้น
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ── FOOTER ── */}
+      <div style={{background:"linear-gradient(135deg,#081c15,#1b4332)",padding:"40px 20px",textAlign:"center"}}>
+        <div style={{display:"flex",justifyContent:"center",marginBottom:14}}>
+          <ShieldLogo size={52}/>
+        </div>
+        <p style={{fontFamily:"Playfair Display,serif",fontStyle:"italic",color:"white",fontSize:22,marginBottom:4}}>บ.ใบไม้ตราโล่</p>
+        <p style={{color:"#52b788",fontSize:13,marginBottom:4}}>ใบกระท่อมคุณภาพปัตตานี</p>
+        <p style={{color:"#2d6a4f",fontSize:12,marginTop:16}}>📍 ส่งเฉพาะในปัตตานี · 🛵 ส่งถึงบ้าน</p>
+        <p style={{color:"#2d6a4f",fontSize:11,marginTop:8}}>© 2567 บ.ใบไม้ตราโล่</p>
+      </div>
+
+      {/* ── ORDER MODAL ── */}
+      {showOrder && (
+        <div className="order-modal">
+          <div className="modal-bg" onClick={()=>setShowOrder(false)}/>
+          <div className="modal-box">
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
+              <h3 style={{fontFamily:"Playfair Display,serif",fontSize:20,color:"#1b4332"}}>📋 กรอกข้อมูลจัดส่ง</h3>
+              <button onClick={()=>setShowOrder(false)} style={{background:"#f3f4f6",border:"none",width:32,height:32,borderRadius:"50%",cursor:"pointer",fontSize:16,color:"#6b7280",display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+            </div>
+
+            <div style={{background:"#f0fdf4",border:"1px solid #bbf7d0",borderRadius:12,padding:"12px 16px",marginBottom:20,display:"flex",gap:10}}>
+              <span>📍</span>
+              <p style={{color:"#166534",fontSize:13,lineHeight:1.6}}>จัดส่งเฉพาะในเขต<strong>ปัตตานี</strong>เท่านั้นครับ</p>
+            </div>
+
+            {[["name","ชื่อ-นามสกุล","เช่น สมชาย ใจดี","text"],["phone","เบอร์โทรศัพท์","เช่น 086-xxx-xxxx","tel"],["addr","ที่อยู่จัดส่ง","บ้านเลขที่ ซอย ถนน ตำบล อำเภอ ปัตตานี","textarea"]].map(([key,label,ph,type])=>(
+              <div key={key} style={{marginBottom:16}}>
+                <label style={{fontSize:13,fontWeight:700,color:"#1b4332",display:"block",marginBottom:6}}>{label}</label>
+                {type==="textarea"
+                  ? <textarea className={`inp${errors[key]?" err":""}`} placeholder={ph} rows={3} value={address[key]} onChange={e=>setAddress({...address,[key]:e.target.value})} style={{resize:"none"}}/>
+                  : <input type={type} className={`inp${errors[key]?" err":""}`} placeholder={ph} value={address[key]} onChange={e=>setAddress({...address,[key]:e.target.value})}/>
+                }
+                {errors[key] && <p className="errtxt">⚠ {errors[key]}</p>}
+              </div>
+            ))}
+
+            <div style={{background:"#f7f3ed",borderRadius:12,padding:"14px 16px",margin:"20px 0"}}>
+              <p style={{fontSize:13,fontWeight:700,color:"#1b4332",marginBottom:8}}>สรุปออเดอร์</p>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:14,color:"#6b7280",marginBottom:4}}>
+                <span>🌿 ใบกระท่อม × {qty} กิโลกรัม</span>
+                <span>฿{total.toLocaleString()}</span>
+              </div>
+              <div style={{borderTop:"1px solid #e5e7eb",marginTop:8,paddingTop:8,display:"flex",justifyContent:"space-between",fontWeight:800,color:"#1b4332"}}>
+                <span>ยอดรวม</span>
+                <span style={{color:"#2d6a4f"}}>฿{total.toLocaleString()}</span>
+              </div>
+            </div>
+
+            
+              href={validate() ? `https://line.me/ti/p/~${CONTACT.lineId}?text=${lineMsg}` : "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-line"
+              onClick={(e)=>{
+                if(!validate()){e.preventDefault();return;}
+                setTimeout(()=>{
+                  setShowOrder(false);
+                  setQty(1);
+                  setAddress({name:"",phone:"",addr:""});
+                  showToast("ส่งออเดอร์แล้ว ขอบคุณครับ!","🎉");
+                },300);
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+              ส่งออเดอร์ใน LINE
+            </a>
+
+            <p style={{color:"#9ca3af",fontSize:12,marginTop:14,textAlign:"center",lineHeight:1.7}}>
+              กดแล้วจะเปิด LINE พร้อมข้อความออเดอร์ให้อัตโนมัติ<br/>
+              ป๋าเบ้นจะติดต่อกลับเพื่อยืนยันและนัดส่งครับ
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
